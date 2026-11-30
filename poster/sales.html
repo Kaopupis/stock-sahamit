@@ -67,6 +67,16 @@
   .deal b{display:block;font-size:17px;font-weight:600}
   .col.won .deal{background:rgba(46,229,157,.15);border-color:rgba(46,229,157,.55)}
   .flow{position:absolute;z-index:2;left:960px;top:60px;width:940px;height:980px}
+
+  /* lead-gen and CRM mockups in the light-blue look of the AI Roleplay artwork */
+  .leads,.crm{background:linear-gradient(180deg,#dcefff,#b8dbf7);border:3px solid #fff;box-shadow:0 20px 60px rgba(0,0,0,.55),0 0 40px rgba(120,190,255,.35);color:#0b1a3a}
+  .leads h4 span,.crm h4 span{color:#1565e8}
+  .lr{border-top-color:rgba(21,101,232,.18)}
+  .lr .av{background:linear-gradient(135deg,#1e88ff,#1565e8);color:#fff}
+  .lr small,.col small{color:#4a6080}
+  .lr .sc{color:#1565e8}
+  .deal{background:#fff;border-color:rgba(21,101,232,.35);color:#0b1a3a}
+  .col.won .deal{background:#e3f9ee;border-color:#1fb876}
 </style>
 </head>
 <body>
@@ -89,9 +99,6 @@
         p.setAttribute('stroke','url(#st)');p.setAttribute('stroke-width',w);p.setAttribute('stroke-opacity',o);p.setAttribute('stroke-linecap','round');
         if(f)p.setAttribute('filter','url(#'+f+')');svg.appendChild(p)};
       const curve=k=>`M -120 ${120+k*1.1} C 420 ${150+k*1.6}, 1100 ${520+k*1.2}, 2060 ${880+k*0.7}`;
-      add(curve(150),160,.30,'blur30');
-      add(curve(230),60,.45,'blur8');
-      for(let i=0;i<46;i++){const k=60+rnd()*300;add(curve(k),0.8+rnd()*2.6,.25+rnd()*.6)}
       for(let i=0;i<70;i++){const c=document.createElementNS(NS,'circle');
         c.setAttribute('cx',rnd()*1920);c.setAttribute('cy',rnd()*1080);c.setAttribute('r',(rnd()*1.8+.4).toFixed(1));c.setAttribute('fill','#cfe0ff');c.setAttribute('opacity',(rnd()*.7+.2).toFixed(2));svg.appendChild(c)}
     })();
