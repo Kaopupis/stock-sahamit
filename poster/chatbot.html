@@ -72,10 +72,49 @@
   .b1{left:1250px;top:880px}
   .b2{left:1290px;top:600px}
   .b3{left:1620px;top:960px}
+
+  /* ===== brand background: deep space with flowing light streaks (VERTA X AI guideline) ===== */
+  .slide{background:radial-gradient(1200px 700px at 15% 20%, rgba(40,60,160,.35), transparent 60%),
+    radial-gradient(1000px 700px at 90% 95%, rgba(120,50,160,.28), transparent 60%),
+    linear-gradient(180deg,#03040d 0%,#05061a 55%,#03040d 100%)}
+  .slide:before,.slide:after{display:none}
+  .streaks{position:absolute;inset:0;z-index:0}
+  .glow{display:none}
+  .f{background:linear-gradient(rgba(6,8,28,.92),rgba(6,8,28,.92)) padding-box,linear-gradient(100deg,#3d58ff,#c45fb4) border-box;
+    border:2px solid transparent;box-shadow:0 0 22px rgba(155,92,255,.28)}
+  .bubble{background:linear-gradient(rgba(6,8,28,.94),rgba(6,8,28,.94)) padding-box,linear-gradient(100deg,#3d58ff,#c45fb4) border-box;
+    border:2px solid transparent;box-shadow:0 0 24px rgba(155,92,255,.35)}
+  .pill{background:linear-gradient(100deg,#3d58ff,#ad5fa8);border:none;color:#fff;box-shadow:0 0 20px rgba(155,92,255,.45)}
+  .laptop .screen{border:2px solid transparent;background:linear-gradient(#0b1030,#0b1030) padding-box,linear-gradient(120deg,#3d58ff,#c45fb4) border-box}
 </style>
 </head>
 <body>
 <section class="slide" id="chatbot">
+<svg class="streaks" viewBox="0 0 1920 1080" preserveAspectRatio="none" id="streaks">
+    <defs>
+      <linearGradient id="st" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#7fd8ff"/><stop offset=".35" stop-color="#5b6cff"/><stop offset=".7" stop-color="#b05cff"/><stop offset="1" stop-color="#ff7ad9" stop-opacity=".2"/>
+      </linearGradient>
+      <filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter>
+      <filter id="blur30"><feGaussianBlur stdDeviation="30"/></filter>
+    </defs>
+  </svg>
+  <script>
+    // Deterministic swoosh of light streaks sweeping from upper-left to lower-right
+    (function(){
+      const svg=document.getElementById('streaks'),NS='http://www.w3.org/2000/svg';
+      let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+      const add=(d,w,o,f)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('fill','none');
+        p.setAttribute('stroke','url(#st)');p.setAttribute('stroke-width',w);p.setAttribute('stroke-opacity',o);p.setAttribute('stroke-linecap','round');
+        if(f)p.setAttribute('filter','url(#'+f+')');svg.appendChild(p)};
+      const curve=k=>`M -120 ${120+k*1.1} C 420 ${150+k*1.6}, 1100 ${520+k*1.2}, 2060 ${880+k*0.7}`;
+      add(curve(150),160,.30,'blur30');
+      add(curve(230),60,.45,'blur8');
+      for(let i=0;i<46;i++){const k=60+rnd()*300;add(curve(k),0.8+rnd()*2.6,.25+rnd()*.6)}
+      for(let i=0;i<70;i++){const c=document.createElementNS(NS,'circle');const x=rnd()*1920,y=rnd()*1080;
+        c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',(rnd()*1.8+.4).toFixed(1));c.setAttribute('fill','#cfe0ff');c.setAttribute('opacity',(rnd()*.7+.2).toFixed(2));svg.appendChild(c)}
+    })();
+  </script>
   <div class="glow"></div>
 
   <div class="laptop">
