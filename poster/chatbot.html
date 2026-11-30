@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>AI Chatbot Workshop</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&family=Prompt:wght@300;400;500;600&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--cyan:#3fd6ff;--violet:#9b5cff;--pink:#c45fb4;--ink:#eaf1ff;--mute:#a9b8de;--line:#06c755;--gold:#ffcf5a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#000;font-family:'Prompt',sans-serif;color:var(--ink)}
+  .slide{width:1920px;height:1080px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(1100px 800px at 75% 30%, rgba(91,76,255,.42), transparent 60%),
+      radial-gradient(800px 700px at 0% 0%, rgba(63,214,255,.20), transparent 60%),
+      radial-gradient(1200px 600px at 40% 115%, rgba(196,95,180,.32), transparent 60%),
+      linear-gradient(180deg,#050a22 0%,#070d2c 50%,#060a20 100%)}
+  .slide:before{content:"";position:absolute;inset:0;opacity:.16;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'><path d='M28 1 L55 17 L55 49 L28 65 L1 49 L1 17 Z M28 65 L28 97' fill='none' stroke='%237aa2ff' stroke-width='1'/></svg>");
+    -webkit-mask-image:radial-gradient(1200px 900px at 70% 40%, #000 10%, transparent 75%)}
+  .slide:after{content:"";position:absolute;inset:0;opacity:.05;background-image:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px);pointer-events:none}
+
+  /* ---------- left column ---------- */
+  .left{position:absolute;left:80px;top:60px;bottom:60px;width:840px;z-index:5;display:flex;flex-direction:column}
+  .brand{display:flex;align-items:center;gap:22px}
+  .brand img{height:70px}
+  .pill{font-family:'Kanit';font-weight:500;font-size:24px;padding:8px 20px;border-radius:999px;border:1.5px solid rgba(63,214,255,.55);background:rgba(63,214,255,.08);color:#cfefff}
+  .kicker{font-family:'Orbitron';font-weight:600;font-size:24px;letter-spacing:5px;color:var(--cyan);display:flex;align-items:center;gap:14px;margin-top:34px}
+  .kicker:before{content:"";width:44px;height:2px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+  h1{font-family:'Orbitron';font-weight:900;line-height:.95;margin-top:14px}
+  h1 .l1{display:block;font-size:98px;white-space:nowrap;background:linear-gradient(95deg,#fff 0%,#bfe9ff 35%,#7fa0ff 70%,#c47cff 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(90,140,255,.55))}
+  h1 .l2{display:inline-flex;align-items:center;gap:18px;font-size:72px;margin-top:12px;color:#fff}
+  h1 .tag{padding:4px 22px 10px;border-radius:14px;background:linear-gradient(95deg,#3d58ff,#9b5cff 60%,#c45fb4);box-shadow:0 0 36px rgba(155,92,255,.6)}
+  .sub{font-family:'Kanit';font-weight:500;font-size:44px;line-height:1.3;margin-top:26px}
+  .sub .hl{background:linear-gradient(90deg,var(--cyan),#a98bff);-webkit-background-clip:text;color:transparent;font-weight:700}
+  .feats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+  .f{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;background:rgba(10,16,48,.75);border:1.5px solid rgba(140,160,255,.3)}
+  .f .i{width:56px;height:56px;flex:none;border-radius:15px;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,rgba(63,214,255,.38),rgba(91,76,255,.28));border:1px solid rgba(63,214,255,.55)}
+  .f .i svg{width:30px;height:30px;stroke:#e9f7ff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .f b{font-family:'Kanit';font-weight:600;font-size:29px;line-height:1.15;display:block}
+  .f small{font-size:21px;color:var(--mute);display:block;line-height:1.25}
+  .bottom{margin-top:auto;display:flex;gap:16px;align-items:stretch}
+  .spk{display:flex;align-items:center;gap:16px;padding:12px 22px 12px 12px;border-radius:22px;background:rgba(10,16,48,.8);border:1.5px solid rgba(63,214,255,.5)}
+  .spk .av{width:96px;height:96px;border-radius:50%;overflow:hidden;flex:none;background:linear-gradient(135deg,#3d58ff,#9b5cff);border:2px solid rgba(63,214,255,.7)}
+  .spk .av img{width:100%;height:100%;object-fit:cover;object-position:50% 8%;transform:scale(1.25);transform-origin:50% 0}
+  .spk small{font-family:'Orbitron';font-size:16px;letter-spacing:3px;color:var(--cyan);display:block}
+  .spk b{font-family:'Kanit';font-weight:700;font-size:32px;display:block;line-height:1.15}
+  .spk span{font-family:'Kanit';font-size:22px;color:#c9b8ff}
+  .cta{flex:1;display:flex;align-items:center;gap:16px;padding:12px 16px;border-radius:22px;background:linear-gradient(120deg,#3d58ff 0%,#7a4dff 55%,#c45fb4 100%);box-shadow:0 0 36px rgba(122,77,255,.45)}
+  .cta .qr{width:100px;height:100px;flex:none;background:#fff;border-radius:12px;padding:7px}
+  .cta .qr img{width:100%;height:100%;display:block}
+  .cta b{font-family:'Kanit';font-weight:700;font-size:30px;display:block;line-height:1.15}
+  .cta span{font-family:'Kanit';font-size:24px;display:block;color:#f1e9ff}
+
+  /* ---------- right: device mockups ---------- */
+  .glow{position:absolute;right:120px;top:120px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(91,108,255,.35),transparent 65%);z-index:1}
+  .laptop{position:absolute;left:940px;top:120px;width:920px;z-index:2}
+  .laptop .screen{background:#0b1030;border-radius:22px 22px 0 0;padding:16px 16px 0;border:2px solid rgba(140,160,255,.45);box-shadow:0 0 60px rgba(91,108,255,.45)}
+  .laptop .screen img{display:block;width:100%;border-radius:8px 8px 0 0}
+  .laptop .base{height:26px;margin:0 -50px;border-radius:0 0 24px 24px;background:linear-gradient(180deg,#2a3170,#151a44);border:2px solid rgba(140,160,255,.35);border-top:none}
+  .laptop .lbl{position:absolute;left:24px;top:-22px;font-family:'Kanit';font-weight:600;font-size:24px;padding:6px 16px;border-radius:12px;background:linear-gradient(95deg,#3d58ff,#9b5cff);box-shadow:0 0 20px rgba(155,92,255,.6)}
+  .phone{position:absolute;z-index:4;border-radius:44px;padding:14px;background:#0a0e26;border:3px solid rgba(160,175,255,.6);box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(91,108,255,.4)}
+  .phone .notch{position:absolute;left:50%;top:6px;width:110px;height:8px;border-radius:8px;background:#2a2f55;transform:translateX(-50%)}
+  .phone .scr{border-radius:32px;overflow:hidden;background:#fff}
+  .phone .scr img{display:block;width:100%}
+  .p1{left:965px;top:520px;width:330px;transform:rotate(-6deg)}
+  .p2{left:1530px;top:470px;width:340px;transform:rotate(5deg)}
+  .p1 .scr{height:470px} .p2 .scr{height:480px}
+  .p1 .scr img,.p2 .scr img{height:100%;object-fit:cover;object-position:top}
+  .bubble{position:absolute;z-index:6;font-family:'Kanit';font-weight:600;font-size:26px;padding:12px 20px;border-radius:20px;display:flex;align-items:center;gap:10px;
+    background:rgba(10,16,48,.92);border:1.5px solid rgba(63,214,255,.6);box-shadow:0 0 24px rgba(63,214,255,.3)}
+  .bubble i{width:14px;height:14px;border-radius:50%;background:var(--line);box-shadow:0 0 10px var(--line)}
+  .b1{left:1250px;top:880px}
+  .b2{left:1290px;top:600px}
+  .b3{left:1620px;top:960px}
+</style>
+</head>
+<body>
+<section class="slide" id="chatbot">
+  <div class="glow"></div>
+
+  <div class="laptop">
+    <div class="lbl">ระบบหลังบ้าน Dashboard</div>
+    <div class="screen"><img src="assets/chatbot/dashboard.png" alt=""></div>
+    <div class="base"></div>
+  </div>
+  <div class="phone p1"><div class="notch"></div><div class="scr"><img src="assets/chatbot/chat-preview.png" alt=""></div></div>
+  <div class="phone p2"><div class="notch"></div><div class="scr"><img src="assets/chatbot/chat-buddy.png" alt=""></div></div>
+  <div class="bubble b2"><i></i>ตอบลูกค้าอัตโนมัติ 24 ชม.</div>
+  <div class="bubble b1"><i></i>เชื่อม LINE OA</div>
+  <div class="bubble b3"><i></i>ผู้ช่วยส่วนตัว</div>
+
+  <div class="left">
+    <div class="brand"><img src="assets/vertax-logo.svg" alt="Verta X AI"><div class="pill">WORKSHOP ลงมือทำจริง</div></div>
+    <div class="kicker">BUILD YOUR OWN</div>
+    <h1><span class="l1">AI CHATBOT</span><span class="l2">ON <span class="tag">LINE</span></span></h1>
+    <p class="sub">สร้างแชทบอท AI ของคุณเอง<br><span class="hl">ตอบลูกค้า ทำงานแทนคุณ 24 ชม.</span></p>
+
+    <div class="feats">
+      <div class="f"><div class="i"><svg viewBox="0 0 24 24"><path d="M21 11.5c0 4.1-4 7.5-9 7.5-1 0-2-.1-2.9-.4L5 20l1.2-3.1C4.2 15.6 3 13.7 3 11.5 3 7.4 7 4 12 4s9 3.4 9 7.5z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg></div><div><b>AI ตอบแชทลูกค้า</b><small>LINE OA ตอบเองตลอดวัน</small></div></div>
+      <div class="f"><div class="i"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3"/></svg></div><div><b>AI เลขาส่วนตัว</b><small>เตือนนัด สรุปงานทุกวัน</small></div></div>
+      <div class="f"><div class="i"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><div><b>Dashboard หลังบ้าน</b><small>ดูสถิติ ลูกค้าถามอะไร</small></div></div>
+      <div class="f"><div class="i"><svg viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></svg></div><div><b>Broadcast &amp; แคมเปญ</b><small>ส่งข้อความหาลูกค้าทีเดียว</small></div></div>
+      <div class="f"><div class="i"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><div><b>ข้อมูลคอร์ส &amp; FAQ</b><small>สอนบอทให้รู้จักธุรกิจคุณ</small></div></div>
+      <div class="f"><div class="i"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></div><div><b>ติดตามงานรายชั่วโมง</b><small>บอทรายงานความคืบหน้า</small></div></div>
+    </div>
+
+    <div class="bottom">
+      <div class="spk">
+        <div class="av"><img src="assets/speaker-front.png" alt=""></div>
+        <div><small>SPEAKER</small><b>คุณเก้า ภูพิชญ์</b><span>(พี่เก้า Verta X AI)</span></div>
+      </div>
+      <div class="cta">
+        <div class="qr"><img src="assets/line-qr.svg" alt="Line QR"></div>
+        <div><b>สนใจเรียน สแกนเลย</b><span>083-891-6541 · vertaxai.app</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>
